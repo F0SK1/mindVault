@@ -1,7 +1,7 @@
 // frontend/src/App.tsx
 import Header from './components/Header'
-import NoteStats from './components/NoteStats'
 import NoteList from './components/NoteList'
+import NoteStats from './components/NoteStats'
 import TaskCard from './components/TaskCard'
 import type { Note } from './types'
 

@@ -26,7 +26,7 @@ describe('App', () => {
     ).toBeInTheDocument()
   })
 
-  test('mostra la tasca d’exemple pendent', () => {
+  test("mostra la tasca d'exemple pendent", () => {
     render(<App />)
 
     expect(screen.getByText('Repassar JSX')).toBeInTheDocument()

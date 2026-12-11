@@ -22,15 +22,15 @@ describe('countByTag', () => {
   })
 
   test("no modifica l'array que rep", () => {
-    const propies: Note[] = [
+    const own: Note[] = [
       { id: 7, title: 'Zeta', content: 'Z', tag: 'zeta' },
       { id: 8, title: 'Alfa', content: 'A', tag: 'alfa' },
     ]
-    const original = JSON.stringify(propies)
+    const original = JSON.stringify(own)
 
-    countByTag(propies)
+    countByTag(own)
 
-    expect(JSON.stringify(propies)).toBe(original)
+    expect(JSON.stringify(own)).toBe(original)
   })
 })
 
@@ -55,7 +55,7 @@ describe('NoteStats', () => {
     render(<NoteStats notes={[]} />)
 
     expect(screen.queryAllByRole('listitem')).toHaveLength(0)
-    expect(screen.getByText('Encara no hi ha etiquetes')).toBeInTheDocument()
+    expect(screen.getByText('Encara no hi ha etiquetes.')).toBeInTheDocument()
   })
 })
 

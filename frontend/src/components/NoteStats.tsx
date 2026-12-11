@@ -6,18 +6,19 @@ interface NoteStatsProps {
 }
 
 function NoteStats({ notes }: NoteStatsProps) {
-  const countsByTag = countByTag(notes)
-  const tags = Object.keys(countsByTag).sort((a, b) => a.localeCompare(b))
+  const entries = Object.entries(countByTag(notes)).sort(
+    ([firstTag], [secondTag]) => firstTag.localeCompare(secondTag),
+  )
 
   return (
-    <aside aria-label="Notes per etiqueta">
-      {tags.length === 0 ? (
-        <p>Encara no hi ha etiquetes</p>
+    <aside className="note-stats" aria-label="Notes per etiqueta">
+      {entries.length === 0 ? (
+        <p>Encara no hi ha etiquetes.</p>
       ) : (
         <ul>
-          {tags.map((tag) => (
+          {entries.map(([tag, total]) => (
             <li key={tag}>
-              {tag}: {countsByTag[tag]}
+              {`${tag}: ${total}`}
             </li>
           ))}
         </ul>

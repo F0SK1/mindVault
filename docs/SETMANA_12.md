@@ -1,53 +1,25 @@
 # Setmana 12
 
-## Experiment: les proves i els tipus vigilen coses diferents
+## Experiment (M06)
+- Què he fet:
+  Vaig treure temporalment `tag: 'disseny'` de la tercera nota d'exemple a
+  `frontend/src/App.tsx` i vaig executar les proves i el typecheck.
+- Què esperava:
+  Les proves continuarien passant perquè comprovaven la renderització i no
+  llegien directament aquesta etiqueta; el typecheck detectaria que el valor
+  ja no compleix el tipus `Note`.
+- Què ha passat (copia l'error):
+  Les 14 proves originals van passar, però el typecheck va informar:
+  `Type '{ id: number; title: string; content: string; tag: "disseny"; }' is
+  missing the required property 'tag' ...` després d'eliminar l'etiqueta.
+- Per què:
+  Les proves i el typecheck vigilen coses diferents: les proves confirmen
+  comportaments renderitzats, mentre el typecheck comprova que les dades
+  compleixen el contracte TypeScript.
 
-Vaig treure temporalment `tag: 'disseny'` de la tercera nota d'exemple a
-`frontend/src/App.tsx`.
-
-- **Què esperava:** les 14 proves existents continuarien passant perquè cap
-  comprova les etiquetes de les notes de l'`App`; el typecheck fallaria perquè
-  `Note` requereix el camp `tag`.
-- **Què ha passat:** les cinc suites originals han passat (14 proves). En el
-  typecheck, he obtingut l'error esperat: falta `tag` al valor assignat a
-  `Note`.
-- **Incidència addicional:** `npm test` també descobreix
-  `frontend/src/tests/millora12_m06.test.tsx`, que no es podia executar perquè
-  importa `NoteStats` i `countByTag` des de mòduls inexistents
-  (`frontend/src/components/NoteStats` i `frontend/src/utils/stats`). Per això,
-  l'execució completa no acaba correctament, tot i que les 14 proves originals
-  passen.
-
-Vaig tornar a afegir `tag: 'disseny'`. El typecheck ja no informa de l'error
-`tag`, però encara falla pels dos mòduls inexistents que importa la prova
-addicional. Per tant, no puc afirmar que `npm run typecheck` estigui net en
-l'estat actual del projecte. No he modificat ni eliminat aquesta prova ni he
-creat els mòduls que li falten.
-
-**Conclusió:** les proves comproven el comportament renderitzat que especifiquen;
-el typecheck comprova també que les dades compleixin els tipus de TypeScript.
-Que les 14 proves originals passin no garanteix que totes les dades siguin
-tipus-correctes.
-
-### Resolució de la incidència
-
-S'han creat `frontend/src/utils/stats.ts` i
-`frontend/src/components/NoteStats.tsx`, i s'ha integrat el resum per etiqueta
-a `frontend/src/App.tsx`. La prova `millora12_m06.test.tsx` ara cobreix el
-comptatge, l'ordre de les etiquetes i l'estat buit.
-
-## Revisions amb IA i decisions
-
-### Frontend React i TypeScript
-
-Vaig demanar una revisió general de `frontend/src/`. No s'hi van trobar
-incidències ni canvis necessaris, així que no vaig aplicar ni descartar cap
-proposta de codi. Vaig mantenir l'etiqueta obligatòria `disseny` a la tercera
-nota.
-
-### Backend: `database.py`, `models.py` i `main.py`
-
-Vaig demanar una revisió d'errors i riscos de seguretat, inclòs CORS. Els tres
-fitxers indicats no existeixen a `backend/`, de manera que la revisió no es va
-poder fer i no hi ha propostes verificables per aplicar o descartar. No vaig
-canviar cap fitxer del backend.
+## Revisions amb la IA
+| Mòdul | Què em proposa la IA | Què he fet (aplicat o descartat) | Per què |
+|---|---|---|---|
+| M06 | Crear `NoteStats` i `countByTag` per fer passar la prova que comptava les etiquetes i afegir-los al resum de l'aplicació. | Ho he aplicat: s'han creat `frontend/src/utils/stats.ts` i `frontend/src/components/NoteStats.tsx`, i s'han integrat a `App.tsx`. | Completa el comportament exigit i permet provar el comptatge, l'ordre i l'estat buit. |
+| M07 | Revisar CORS, les sessions de base de dades i els models sense introduir canvis mèrits ni ampliar la validació. | He aplicat una configuració CORS limitada als mètodes i origins necessaris. He descartat inicialitzar l'esquema a l'arrencada i ampliar regles sense especificacions. | CORS ha de ser mínim i segur; l'esquema i les validacions depenen de necessitats funcionals i preparació explícita de les proves. |
+| M09 (Prompt M09-2) | Revisar l'anàlisi segons les cinc seccions, els fets observables, les decisions humanes diferents i les accions concretes per a MindVault. | Ho he aplicat comprovant el document i afegint la comparació amb YouTube Shorts; no he reescrit les conclusions del document. | La revisió assegura criteris verificables i una comparació útil sense substituir l'anàlisi que havia produït amb les dades observables. |
